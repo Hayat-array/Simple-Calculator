@@ -121,6 +121,21 @@
         }
     }
 
+    // Keep typed expressions in sync with the visible calculator display.
+    display.addEventListener('input', () => {
+        inputString = display.value;
+    });
+
+    display.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            handleEquals();
+        } else if (event.key === 'Escape') {
+            event.preventDefault();
+            clearDisplay();
+        }
+    });
+
     buttons.forEach(button => {
         button.addEventListener('click', () => {
             const value = button.innerHTML;
